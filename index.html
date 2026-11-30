@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تبادل دعوات ميوز | Muse invite exchange</title>
+<meta name="description" content="موقع مستقل لتبادل أكواد دعوة ميوز. غير تابع لميوز أو ميتا.">
+<style>
+:root{--bg:#f6f4ef;--ink:#1d2330;--mut:#5b6475;--card:#fff;--acc:#2f5bea;--line:#e3dfd5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;margin:.6em 0 .2em}
+h2{font-size:1.2rem;margin:1.6em 0 .5em}
+p{margin:.4em 0}
+.mut{color:var(--mut);font-size:.92rem}
+.note{background:#fff8e1;border:1px solid #f0dca0;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:.93rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;letter-spacing:.12em;direction:ltr;font-weight:700}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:8px 16px;font-size:.95rem;cursor:pointer;text-decoration:none;display:inline-block;font-family:inherit}
+button.sec,.btn.sec{background:#e9edfb;color:var(--acc)}
+ol{padding-inline-start:1.3em}
+footer{margin-top:2.4em;font-size:.85rem;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.en{direction:ltr;text-align:left;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>تبادل دعوات ميوز</h1>
+<p class="en">Muse invite exchange</p>
+<p>صفحة بسيطة نتبادل فيها أكواد دعوة ميوز (Muse). خد كود من هنا، وبعد ما تسجّل وتجرّب، ضيف كودك للناس اللي بعدك.</p>
+
+<div class="note"><b>موقع مستقل.</b> ده مش موقع ميوز ولا ميتا ومش تابع لهم. حسب نص الدعوة اللي بتطلعه ميوز نفسها: لو سجلت بحساب جديد وادخلت الكود في الإعدادات خلال 48 ساعة من انضمامك، <b>انت وصاحب الكود كل واحد بياخد مليار توكن</b> (يعني إحنا كمان بنستفيد لما حد يستخدم كودنا). ميوز هي اللي بتحدد الشروط وممكن تتغير، ومفيش ضمان، وكل كود له عدد استخدامات ممكن يخلص.</div>
+
+<h2>أكوادنا</h2>
+<p class="mut">دي أكواد حسابات ميوز بتاعتنا. لما حد يستخدمها إحنا بناخد نفس المكافأة. كل كود له عدد استخدامات محدود وممكن يخلص.</p>
+<div id="ours"></div>
+
+<h2>أكواد من الناس</h2>
+<p class="mut">أكواد ضافها زوار الموقع. مش متراجعة ومش مضمونة. لو كود ما اشتغلش جرّب غيره.</p>
+<div id="community"><p class="mut">بحمّل...</p></div>
+
+<h2>عندك كود؟ ضيفه</h2>
+<p>اكتب الكود (6 حروف وأرقام) في الزرار، هيفتح لك صفحة على GitHub، اضغط Submit وبيظهر هنا. محتاج حساب GitHub مجاني.</p>
+<p><a class="btn" id="submit" href="#" target="_blank" rel="noopener">ضيف كودي</a></p>
+<p class="mut">ابعت الكود بس. ماتكتبش باسوورد أو بيانات شخصية في أي مكان هنا.</p>
+
+<h2>إزاي تستخدم كود</h2>
+<ol>
+<li>سجّل حساب في ميوز (لو الخدمة متاحة في بلدك).</li>
+<li>من الإعدادات (Settings) ادخل الكود. حسب نص الدعوة من ميوز لازم يتدخل خلال 48 ساعة من التسجيل.</li>
+<li>حساب جديد بس، وكود واحد لكل حساب. المكافأة والشروط عند ميوز وممكن تتغير.</li>
+</ol>
+<p class="en">Redeem a code in Muse Settings within 48 hours of joining, per Muse's own invite text. Per that text, you and the code owner each get 1 billion tokens; the code owners here benefit too. Terms are set by Muse and can change. New accounts only, one code per account. Availability depends on your region.</p>
+
+<footer>
+<p>مفيش إنشاء حسابات تلقائي هنا، وكل واحد بيسجّل بنفسه بحسابه الحقيقي. الموقع بيعرض الأكواد بس ومش بيجمع بيانات.</p>
+<p>Independent community page. Not affiliated with, endorsed by, or sponsored by Muse or Meta.</p>
+</footer>
+</div>
+<script>
+var REPO="mostafa-alex-sites/muse-invite-exchange";
+var OURS=["O8CRMD","JADU1C","I6GLMD","AYYCUW","W5G9BN"];
+var RE=/^[A-Z0-9]{6}$/;
+function row(code,extra){
+  var d=document.createElement("div");d.className="card";
+  var s=document.createElement("span");s.className="code";s.textContent=code;
+  var b=document.createElement("button");b.textContent="انسخ";
+  b.onclick=function(){
+    var done=function(){b.textContent="اتنسخ";setTimeout(function(){b.textContent="انسخ"},1500)};
+    if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,done)}else{done()}
+  };
+  d.appendChild(s);
+  if(extra){var m=document.createElement("span");m.className="mut";m.textContent=extra;d.appendChild(m)}
+  d.appendChild(b);return d;
+}
+var o=document.getElementById("ours");
+OURS.forEach(function(c){o.appendChild(row(c))});
+var sub=document.getElementById("submit");
+sub.href="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent("CODE: ")+"&body="+encodeURIComponent("Muse referral code only. No passwords or personal data.");
+var c=document.getElementById("community");
+fetch("https://api.github.com/repos/"+REPO+"/issues?state=open&per_page=50").then(function(r){return r.json()}).then(function(list){
+  c.textContent="";
+  var seen={},n=0;
+  (Array.isArray(list)?list:[]).forEach(function(i){
+    if(i.pull_request)return;
+    var m=/^CODE:\s*([A-Za-z0-9]{6})\s*$/.exec(i.title||"");
+    if(!m)return;
+    var code=m[1].toUpperCase();
+    if(!RE.test(code)||seen[code]||OURS.indexOf(code)>=0)return;
+    seen[code]=1;n++;c.appendChild(row(code));
+  });
+  if(!n){var p=document.createElement("p");p.className="mut";p.textContent="لسه مفيش أكواد من الناس. كن أول واحد.";c.appendChild(p)}
+}).catch(function(){c.textContent="";var p=document.createElement("p");p.className="mut";p.textContent="تعذر تحميل القائمة دلوقتي.";c.appendChild(p)});
+</script>
+</body>
+</html>
