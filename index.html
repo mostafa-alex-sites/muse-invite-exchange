@@ -21,6 +21,7 @@ button,.btn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:
 button.sec,.btn.sec{background:#e9edfb;color:var(--acc)}
 ol{padding-inline-start:1.3em}
 footer{margin-top:2.4em;font-size:.85rem;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
+.focus{background:#eaf7ee;border:2px solid #7cc68f;border-radius:14px;padding:16px;margin:16px 0;text-align:center}.focus .code{font-size:2rem;display:block;margin:8px 0}.focus .btn,.focus button{margin:4px}
 .en{direction:ltr;text-align:left;color:var(--mut);font-size:.9rem}
 </style>
 </head>
@@ -32,6 +33,7 @@ footer{margin-top:2.4em;font-size:.85rem;color:var(--mut);border-top:1px solid v
 
 <div class="note"><b>موقع مستقل.</b> ده مش موقع ميوز ولا ميتا ومش تابع لهم. حسب نص الدعوة اللي بتطلعه ميوز نفسها: لو سجلت بحساب جديد وادخلت الكود في الإعدادات خلال 48 ساعة من انضمامك، <b>انت وصاحب الكود كل واحد بياخد مليار توكن</b> (يعني إحنا كمان بنستفيد لما حد يستخدم كودنا). ميوز هي اللي بتحدد الشروط وممكن تتغير، ومفيش ضمان، وكل كود له عدد استخدامات ممكن يخلص.</div>
 
+<div id="focus" style="display:none"></div>
 <h2>أكوادنا</h2>
 <p class="mut">دي أكواد حسابات ميوز بتاعتنا. لما حد يستخدمها إحنا بناخد نفس المكافأة. كل كود له عدد استخدامات محدود وممكن يخلص.</p>
 <div id="ours"></div>
@@ -53,8 +55,9 @@ footer{margin-top:2.4em;font-size:.85rem;color:var(--mut);border-top:1px solid v
 <li>من الإعدادات (Settings) ادخل الكود خلال 48 ساعة من انضمامك. حساب جديد بس، وكود واحد لكل حساب.</li>
 <li>بعد كده ارجع وضيف كودك بنفسك من القسم اللي فوق.</li>
 </ol>
+<div class="note"><b>لو ميوز مش بتفتح عندك:</b> ميوز نفسها بتقول إنها مش متاحة في كل البلاد لسه. بعض المستخدمين بيقولوا إنهم بيفتحوها بـ VPN على أمريكا ويسجلوا بإيميل (أو حساب جوجل لو بيظهر لهم الاختيار)، وإنها بتفضل شغالة طول ما الـ VPN شغال. ده كلام مستخدمين مش ضمان، ومش مؤكد من ميوز. شروط ميوز بتمنع تخطي ضوابط الوصول، وميتا ممكن تقيّد أو توقف الحساب، فالقرار والمسؤولية عليك.</div>
 <p class="mut">مفيش كود جديد ولا توكنز بتتوزع من هنا. الصفحة بس بتعرض الأكواد، والمكافأة والشروط عند ميوز وممكن تتغير.</p>
-<p class="en">Pick a code above, join Muse with a new account and redeem it in Settings within 48 hours (per Muse's own invite text, you and the code owner each get 1 billion tokens; terms are set by Muse and can change). Then get your own code inside Muse and submit it back here via GitHub (free account, sign-in required). Availability depends on your region.</p>
+<p class="en">Pick a code above, join Muse with a new account and redeem it in Settings within 48 hours (per Muse's own invite text, you and the code owner each get 1 billion tokens; terms are set by Muse and can change). Then get your own code inside Muse and submit it back here via GitHub (free account, sign-in required). Availability depends on your region. Some users report using a US VPN and signing up with email; that is user reports only, not confirmed by Muse, and Muse's terms restrict bypassing access controls. Account restrictions are possible and the choice is yours.</p>
 
 <footer>
 <p>مفيش إنشاء حسابات تلقائي هنا، وكل واحد بيسجّل بنفسه بحسابه الحقيقي. الموقع بيعرض الأكواد بس ومش بيجمع بيانات.</p>
@@ -74,11 +77,26 @@ function row(code,extra){
     if(navigator.clipboard){navigator.clipboard.writeText(code).then(done,done)}else{done()}
   };
   d.appendChild(s);
+  if(OURS.indexOf(code)>=0){var a=document.createElement("a");a.href="?c="+code;a.textContent="لينك الكود";a.className="mut";a.style.margin="0 8px";d.appendChild(a)}
   if(extra){var m=document.createElement("span");m.className="mut";m.textContent=extra;d.appendChild(m)}
   d.appendChild(b);return d;
 }
 var o=document.getElementById("ours");
 OURS.forEach(function(c){o.appendChild(row(c))});
+var q=(new URLSearchParams(location.search).get("c")||"").toUpperCase();
+if(OURS.indexOf(q)>=0){
+  var f=document.getElementById("focus");f.style.display="block";f.className="focus";
+  var t=document.createElement("div");t.textContent="الكود اللي اخترته:";
+  var cd=document.createElement("span");cd.className="code";cd.textContent=q;
+  var st=document.createElement("div");st.className="mut";
+  var cb=document.createElement("button");cb.textContent="انسخ الكود";
+  var ok=function(){st.textContent="الكود اتنسخ. افتح ميوز وسجّل بحساب جديد، وادخله في الإعدادات خلال 48 ساعة."};
+  var go=function(){if(navigator.clipboard){navigator.clipboard.writeText(q).then(ok,function(){st.textContent="اضغط انسخ الكود."})}else{st.textContent="اضغط انسخ الكود."}};
+  cb.onclick=go;
+  var ln=document.createElement("a");ln.className="btn sec";ln.href="https://muse.ai/join";ln.target="_blank";ln.rel="noopener";ln.textContent="افتح ميوز";
+  f.appendChild(t);f.appendChild(cd);f.appendChild(cb);f.appendChild(ln);f.appendChild(st);
+  go();
+}
 var sub=document.getElementById("submit");
 sub.href="https://github.com/"+REPO+"/issues/new?title="+encodeURIComponent("CODE: ")+"&body="+encodeURIComponent("Muse referral code only. No passwords or personal data.");
 var c=document.getElementById("community");
